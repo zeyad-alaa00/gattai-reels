@@ -1,0 +1,104 @@
+# reel.yaml for <slug>: every setting the pipeline needs for one reel.
+# Stages read only this file plus work/<slug>/. Copy values from the closest finished reel
+# (projects/01_jd, 02_oma, 04_future_of_hr) rather than inventing new ones.
+# Times are in seconds. Commands: python -m reel <command> <slug>
+
+title: Gattai <slug> 9x16      # used in the OTIO timeline and the mix report
+fps: 30
+size: [1080, 1920]             # 9:16 reel
+
+# ---------------------------------------------------------------- footage
+# Camera files by short name; found by name in $FOOTAGE_DIR or ./footage (a renamed copy such as
+# 2026_10_18_18_17_IMG_0677.MOV matches IMG_0677.MOV). One camera:
+footage:
+  main: IMG_0000.MOV
+# Two cameras (segments then say cam: "0683" / "0684"; quote numeric keys):
+#  "0683": IMG_0683.MOV
+#  "0684": IMG_0684.MOV
+
+# ---------------------------------------------------------------- picture
+look:
+  tonemap: C                   # iPhone HLG -> Rec.709 setting C. "none" for SDR footage, or a full filter chain
+  grade: "eq=contrast=1.06:saturation=0.9:gamma=0.98,colorbalance=bs=0.03:bm=0.01:rh=-0.01,unsharp=5:5:0.6:5:5:0"
+
+# Crop boxes on the auto-rotated 1080x1920 camera frame ("crop=w:h:x:y", or [w, h, x, y]), 9:16,
+# scaled to 1080x1920. A = mid-shot (waist up), B = tighter punch-in; alternate them at jump cuts.
+# Pick them on one exported frame with a 100 px grid (reel.media.crop_9x16 gives a starting box).
+crops:
+  A: "crop=731:1300:143:387"
+  B: "crop=619:1100:198:490"
+# Per camera:  crops: {"0683": {A: "...", B: "..."}, "0684": {A: "...", B: "..."}}
+
+presenter:
+  encoder: auto                # auto = hardware (videotoolbox/qsv/amf/nvenc) when it works, else libx264
+  hwaccel: auto                # auto | none
+  audio_fade_in: 0.012         # per-segment fades so joins don't click
+  audio_fade_out: 0.015
+  segment_lufs: null           # e.g. -23 to level-match segments from different cameras/takes (OMA)
+  voice_chain: "highpass=f=80,afftdn=nr=10:nf=-45,equalizer=f=6500:t=q:w=2:g=-2,equalizer=f=180:t=q:w=1:g=-1.5,equalizer=f=3000:t=q:w=1.5:g=1.5,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=3"
+
+# ---------------------------------------------------------------- the cut
+# One entry per spoken line, in order. in/out = source seconds on the camera file (snapped to
+# frames), taken from the transcript + silence edges; keep a little breath room, no gaps are added.
+# text = what is actually said (used for the EDL, QA and as the caption source).
+segments:
+  - {id: s01, in: 0.00, out: 0.00, crop: B, text: "Hook line."}
+  - {id: s02, in: 0.00, out: 0.00, crop: A, text: "Next line."}
+# - {id: s03, cam: "0684", in: 0.00, out: 0.00, crop: B, text: "..."}   # two-camera form
+
+transcribe:
+  model: large-v3-turbo        # faster-whisper, CPU, int8
+  compute_type: int8
+  language: en
+  beam_size: 5
+  prompt: "Gattai, O*NET, OMA, JD Generator, Avatar Recruiter, line managers, Balanced Scorecard, Organisational Maturity Assessment."
+
+bursts:
+  pad: 1.5                     # seconds re-transcribed each side of every cut
+  prompt: "Gattai."            # second, prompted decode of each window (brand names, tricky words)
+  windows: []                  # extra: [{from: 48.9, to: 55.0, cam: main, prompts: [null, "We change the way people work."]}]
+
+# ---------------------------------------------------------------- music
+music:
+  file: ramp-it-up.mp3         # in assets/music (python -m reel fetch-audio); Mixkit, log it in notes.md
+  beats: beats/ramp-it-up.json # beat grid, written by: python -m reel beats <slug>
+  mode: sections               # sections | beatgrid
+  # sections: [timeline start, source start] pairs. Put source starts on downbeats (see `beats`)
+  # and choose the last section so the track's own final hit lands on mix.logo_hit.
+  sections:
+    - [0.0, 16.135]
+    - [37.5, 90.135]
+  # beatgrid (computed, OMA): start_beat plays at 0:00, end_beat (the final hit) lands on
+  # mix.logo_hit, whole bars via a tiny varispeed, splice ending_bars before the hit.
+  # start_beat: 32
+  # end_beat: 188
+  # beats_per_bar: 4
+  # ending_bars: 4
+  # max_bar_stretch: 0.012
+  xfade: 0.036                 # equal-power crossfade at each splice
+  fade_in: 0.010
+  fade_out: 0.6
+  base_db: -14.5               # music gain before ducking. "Voice too low" -> lower this
+  target_separation_lu: null   # e.g. 13.0: solve base_db so the voice sits this many LU above the ducked music
+  eq: null                     # e.g. "equalizer=f=3000:t=q:w=0.9:g=-3" presence dip under the voice
+  endcard_lift_db: 0.0         # e.g. 3.0: music up after the last word, for the end card
+
+# ---------------------------------------------------------------- mix
+mix:
+  total: auto                  # reel length; auto = hf/index.html root data-duration
+  voice_end: auto              # auto = end of the presenter cut (edl total)
+  logo_hit: 43.5               # time of the logo hit on the end card (on a beat)
+  voice_ref_lufs: null         # e.g. -22.5: set the voice stem to a fixed loudness first
+  duck: {threshold: 0.010, ratio: 8, attack: 20, release: 300, knee: 3, makeup: 1, detection: rms, link: average, level_sc: 1.0}
+  sfx_fade: 0.015              # fade at the end of trimmed SFX (sfx.json "dur")
+  sfx_filters: {}              # per-file filter, e.g. {impact-movie-logo-intro.wav: "bass=g=4:f=100:t=s:w=0.7"}
+  logo_file: impact-deep-heartbeat.wav   # reported against logo_hit
+  master: {i: -14.0, tp: -1.5, lra: 11.0, bus_comp: "acompressor=threshold=-14dB:ratio=2:attack=10:release=150:knee=6:makeup=1", limit_db: -2.3, iterations: 4}
+  checks: {voice_over_music_lu: 12, duck_db: 12}
+
+# ---------------------------------------------------------------- delivery
+finalize:
+  video: render/video.mp4      # silent render, relative to work/<slug>/
+  crf: 17                      # delivery: libx264 High CRF 17, BT.709, AAC 320k, faststart
+  safe_zone: {top: 220, right: 120, bottom: 250}
+  end_frames: [2.0, 0.3]       # extra safe-zone QA frames, seconds before the end

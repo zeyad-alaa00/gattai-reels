@@ -1,0 +1,55 @@
+# Build output and downloaded / captured inputs (fetched with `python -m reel fetch-audio` / `fetch-screens`)
+work/
+screens/
+assets/music/
+assets/sfx/
+footage/
+dist/
+
+# Secrets: test-account credentials live only in capture/.env on your own machine
+capture/.env
+*.env
+.env
+.env.*
+!.env.example
+!*.env.example
+
+# Python / Node
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+
+# Camera files and renders (keep small reference clips under docs/ only)
+*.mov
+*.MOV
+*.mp4
+*.MP4
+!docs/**/*.mp4
+!docs/**/*.mov
+!docs/**/*.MOV
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Third-party reference reels and any other copyrighted media: never commit
+references/
+*.ts
+*.mkv
+*.webm
+*.m4v
+*.wav
+*.mp3
+*.m4a
+*.aac
+*.zip
+
+# Browser session / cookie files (Playwright storage_state) and local Claude settings
+*storage_state*.json
+*.storage.json
+auth*.json
+cookies*.json
+.claude/settings.local.json

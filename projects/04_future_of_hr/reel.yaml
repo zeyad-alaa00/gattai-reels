@@ -1,0 +1,92 @@
+# 04 The Future of HR Has Arrived: final settings of the delivered cut (93.56 s).
+# One take (139 s). Long in-sentence pauses are hard cuts alternating crop A / B. See notes.md.
+title: Gattai The Future of HR Has Arrived 9x16
+fps: 30
+size: [1080, 1920]
+
+footage:
+  main: IMG_0637.MOV           # gattai/1/2026_10_18_16_44_IMG_0637.MOV
+
+look:
+  tonemap: C
+  grade: "eq=contrast=1.06:saturation=0.9:gamma=0.98,colorbalance=bs=0.03:bm=0.01:rh=-0.01,unsharp=5:5:0.7:5:5:0"
+
+crops:                         # face centre ~ (440, 1120) on the 1080x1920 frame
+  A: "crop=675:1200:103:720"   # mid-shot
+  B: "crop=600:1067:140:741"   # tighter
+
+presenter:
+  audio_fade_in: 0.012
+  audio_fade_out: 0.018
+  # JD chain + more presence (Zeyad found the JD voice not clear enough)
+  voice_chain: "highpass=f=85,afftdn=nr=10:nf=-45,equalizer=f=6500:t=q:w=2:g=-2,equalizer=f=200:t=q:w=1:g=-2,equalizer=f=3000:t=q:w=1.5:g=2.5,equalizer=f=1200:t=q:w=1:g=0.8,acompressor=threshold=-22dB:ratio=3:attack=6:release=110:makeup=3"
+
+segments:                      # trims: after "80%", "and employees lead" cut, after "HR strategy generator"; 84-100 s pause dropped
+  - {id: s01, in: 5.26, out: 12.64, crop: B, text: "Imagine taking weeks of HR admin paperwork and decision making, condensing it into a single press of a button."}
+  - {id: s02, in: 13.10, out: 14.26, crop: A, text: "Welcome to Gattai."}
+  - {id: s03, in: 14.74, out: 18.42, crop: A, text: "For decades, organizations have struggled with disconnected HR tools"}
+  - {id: s04, in: 18.66, out: 24.37, crop: A, text: "you hire in one system, manage performance in another, and run a payroll somewhere else."}
+  - {id: s05, in: 25.90, out: 31.94, crop: B, text: "Gattai changes everything. We are not just an HR platform. We are not an AI agency selling you prompts."}
+  - {id: s06, in: 31.94, out: 35.30, crop: A, text: "Gattai is the infrastructure workplace"}
+  - {id: s07, in: 35.58, out: 37.32, crop: A, text: "where your HR function runs on."}
+  - {id: s08, in: 38.08, out: 43.12, crop: B, text: "We fuse artificial intelligence with human expertise to automate 80%"}
+  - {id: s09, in: 45.66, out: 47.10, crop: A, text: "Our vision is simple."}
+  - {id: s10, in: 47.62, out: 49.21, crop: A, text: "We change the way people work."}
+  # s11 (a stray "lead" fragment at 55.2 s) was dropped after the final re-transcription
+  - {id: s12, in: 56.40, out: 59.74, crop: B, text: "We do this through 8 intelligent agents"}
+  - {id: s13, in: 60.50, out: 62.70, crop: B, text: "that act as a unified system"}
+  - {id: s14, in: 62.86, out: 68.36, crop: A, text: "from an avatar recruiter that screens and schedules to an HR strategy generator"}
+  - {id: s15, in: 70.90, out: 72.80, crop: A, text: "From the job description generation"}
+  - {id: s16, in: 74.02, out: 78.56, crop: A, text: "to the full payroll automation with compliance guardians."}
+  - {id: s17, in: 78.94, out: 81.62, crop: B, text: "Because Gattai is a modular by design."}
+  - {id: s18, in: 81.98, out: 84.30, crop: B, text: "These agents trigger each other seamlessly."}
+  - {id: s19, in: 100.26, out: 101.98, crop: A, text: "A JD approval instantly"}
+  - {id: s20, in: 103.22, out: 104.44, crop: A, text: "alerts the recruiter."}
+  - {id: s21, in: 104.70, out: 109.92, crop: A, text: "A resignation automatically initiates the final settlement and opens a new vacancy."}
+  - {id: s22, in: 110.76, out: 116.75, crop: B, text: "It is the iPhone of HR, fusing disparate tools into one beautiful intelligent ecosystem."}   # extended so "ecosystem" is not clipped
+  - {id: s23, in: 116.98, out: 120.16, crop: A, text: "By 2027, this will be the global standard."}
+  - {id: s24, in: 120.44, out: 123.00, crop: A, text: "Today, it's your competitive advantage."}
+  - {id: s25, in: 124.70, out: 132.20, crop: B, text: "Don't just manage HR. Transform it. Discover Gattai today and experience the One Press Complete HR."}
+  - {id: s26, in: 132.30, out: 134.90, crop: A, text: "Visit our website to book an exclusive demo."}
+
+transcribe:
+  model: large-v3-turbo
+  compute_type: int8
+  language: en
+  beam_size: 5
+  prompt: "Gattai, O*NET, OMA, JD Generator, Avatar Recruiter, line managers, Balanced Scorecard, Organisational Maturity Assessment."
+
+bursts:
+  pad: 1.5
+  prompt: "Gattai. Balanced Scorecard. A JD approval. employers lead. global standard. compliance guardrails. infrastructure workspace."
+
+music:
+  file: better-times-are-coming.mp3   # "Better Times Are Coming" (Mixkit), 120 BPM
+  mode: sections
+  beats: beats/better-times-are-coming.json
+  sections:                    # bar-aligned [timeline start, source start]
+    - [0.0, 12.125]            # groove, then the breakdown under the problem lines
+    - [15.015, 35.140]         # end of breakdown: the drop (src 38.14) lands at 18.015 on "Gattai changes everything"
+    - [56.015, 62.140]         # 7 bars back so the final hit (src 96.135) lands on the logo at 90.01
+  xfade: 0.030
+  fade_in: 0.010
+  fade_out: 0.8
+  base_db: -15.0               # starting guess; solved for target_separation_lu
+  target_separation_lu: 13.0   # voice LU above the ducked music (>= 12 required)
+  eq: "equalizer=f=2600:t=q:w=1.2:g=-3.5,equalizer=f=1200:t=q:w=1:g=-1.5"   # presence carve
+  endcard_lift_db: 0.0
+
+mix:
+  total: auto                  # 93.56
+  voice_end: auto              # 89.6333
+  logo_hit: 90.01
+  voice_ref_lufs: null
+  duck: {threshold: 0.008, ratio: 12, attack: 15, release: 320, knee: 3, makeup: 1, detection: rms, link: average, level_sc: 1.0}
+  sfx_fade: 0.015
+  logo_file: impact-deep-heartbeat.wav
+  master: {i: -14.0, tp: -1.5, lra: 11.0, bus_comp: "acompressor=threshold=-14dB:ratio=2:attack=10:release=150:knee=6:makeup=1", limit_db: -2.3, iterations: 4}
+  checks: {voice_over_music_lu: 12, duck_db: 12}
+
+finalize:
+  video: render/video.mp4
+  end_frames: [2.0, 0.3]

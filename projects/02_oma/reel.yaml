@@ -1,0 +1,77 @@
+# 02 OMA (Organisational Maturity Assessment): final settings of the delivered cut (50.033 s).
+# Two cameras of the same set: 0683 wide, 0684 closer. See notes.md for every take decision.
+title: Gattai OMA 9x16
+fps: 30
+size: [1080, 1920]
+
+footage:
+  "0683": IMG_0683.MOV         # OMA/2026_10_18_17_14_IMG_0683.MOV (wide)
+  "0684": IMG_0684.MOV         # OMA/2026_10_18_17_12_IMG_0684.MOV (closer)
+
+look:
+  tonemap: C
+  # sat 0.88 and slightly less red in mids/highlights for the warm key light
+  grade: "eq=contrast=1.06:saturation=0.88:gamma=0.98,colorbalance=bs=0.03:bm=0.01:rm=-0.015:rh=-0.02,unsharp=5:5:0.6:5:5:0"
+
+crops:                          # per camera; eyes on the upper third
+  "0683": {A: "crop=731:1300:210:400", B: "crop=619:1100:266:455"}
+  "0684": {A: "crop=731:1300:265:390", B: "crop=619:1100:320:447"}
+
+presenter:
+  audio_fade_in: 0.012
+  audio_fade_out: 0.015
+  segment_lufs: -23             # match the two cameras: each segment to -23 LUFS (max +/-6 dB) before the chain
+  voice_chain: "highpass=f=80,afftdn=nr=10:nf=-45,equalizer=f=6500:t=q:w=2:g=-2,equalizer=f=180:t=q:w=1:g=-1.5,equalizer=f=3000:t=q:w=1.5:g=1.5,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=3"
+
+segments:
+  - {id: s01, cam: "0683", in: 0.27, out: 7.20, crop: B, text: "How mature is your HR function really? Stop guessing and start measuring with Gattai's Organisational Maturity Assessment."}
+  - {id: s02, cam: "0684", in: 11.48, out: 16.25, crop: B, text: "A powerful, often free tool that provides Gattai immense value immediately."}   # "The OMA is our chosen horse" cut
+  - {id: s03, cam: "0683", in: 15.42, out: 25.42, crop: A, text: "It evaluates your organisation across six critical dimensions of HR maturity, whether it's your initial assessment or a quarterly reassessment."}
+  - {id: s04, cam: "0684", in: 26.62, out: 31.58, crop: B, text: "The AI deeply analyses your current practices against the industry standards."}
+  - {id: s05, cam: "0683", in: 35.98, out: 41.68, crop: A, text: "It doesn't just give you a score, it generates a visual radar chart and, most importantly,"}
+  - {id: s06, cam: "0684", in: 42.70, out: 43.54, crop: B, text: "an action plan."}   # "it concentrates" removed
+  - {id: s07, cam: "0684", in: 44.17, out: 48.98, crop: B, text: "It tells you exactly what is broken and the precise steps required to fix it,"}
+  - {id: s08, cam: "0683", in: 50.27, out: 54.60, crop: A, text: "laying on the evidence-based foundation for your entire HR transformation."}
+  - {id: s09, cam: "0684", in: 54.42, out: 58.64, crop: B, text: "Discover your maturity score today, take the Gattai OMA now!"}
+
+transcribe:
+  model: large-v3-turbo
+  compute_type: int8
+  language: en
+  beam_size: 5
+  prompt: "Gattai, O*NET, OMA, JD Generator, Avatar Recruiter, line managers, Balanced Scorecard, Organisational Maturity Assessment."
+
+bursts:
+  pad: 1.5
+  prompt: "Gattai OMA. A concrete action plan. Laying the evidence-based foundation."
+
+music:
+  file: uplifting-bass.mp3     # "Uplifting Bass" - Lily J (Mixkit #726), 134 BPM
+  mode: beatgrid               # computed from the beat grid, see reel/mix.py
+  beats: beats/uplifting-bass.json
+  start_beat: 32               # the drop downbeat plays at 0:00
+  end_beat: 188                # the track's final hit lands on mix.logo_hit
+  beats_per_bar: 4
+  ending_bars: 4               # splice on the bar line 4 bars before the hit
+  max_bar_stretch: 0.012       # varispeed allowed to fit whole bars (ran at 0.99x, -13 cents)
+  xfade: 0.036                 # crossfade ending 3 ms before the section-2 downbeat
+  fade_in: 0.003
+  fade_out: 0.6
+  base_db: -9.0
+  eq: "equalizer=f=3000:t=q:w=0.9:g=-3"   # static presence dip so the voice cuts through
+  endcard_lift_db: 3.0         # music +3 dB after the voice ends (0.3 s ramp)
+
+mix:
+  total: auto                  # 50.033 (hf root data-duration)
+  voice_end: auto              # edl total (46.533)
+  logo_hit: 46.933
+  voice_ref_lufs: -22.5        # voice stem set to a fixed reference before mixing
+  duck: {threshold: 0.010, ratio: 8, attack: 15, release: 280, knee: 4, makeup: 1, detection: rms, link: average, level_sc: 1.0}
+  sfx_fade: 0.015
+  logo_file: impact-deep-heartbeat.wav
+  master: {i: -14.0, tp: -1.5, lra: 11.0, bus_comp: "acompressor=threshold=-14dB:ratio=2:attack=10:release=150:knee=6:makeup=1", limit_db: -2.3, iterations: 5}
+  checks: {voice_over_music_lu: 12, duck_db: 12}
+
+finalize:
+  video: render/video.mp4
+  end_frames: [1.6]

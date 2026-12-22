@@ -1,0 +1,285 @@
+{
+ "source": "Mixkit (mixkit.co), no account needed. Licences: docs/MUSIC_LICENCES.md",
+ "files": [
+  {
+   "kind": "music",
+   "path": "assets/music/better-times-are-coming.mp3",
+   "url": "https://assets.mixkit.co/music/173/173.mp3",
+   "title": "Better Times are Coming",
+   "mixkit_id": "173",
+   "licence": "Mixkit Stock Music Free License",
+   "sha256": "9606a32daac982a5cc42ab4f333ca427ee394f9242a433617007952f4b20ea10",
+   "size": 3202473
+  },
+  {
+   "kind": "music",
+   "path": "assets/music/cat-walk.mp3",
+   "url": "https://assets.mixkit.co/music/371/371.mp3",
+   "title": "Cat Walk",
+   "mixkit_id": "371",
+   "licence": "Mixkit Stock Music Free License",
+   "sha256": "e241cba000ce12e52cadd4c9956274e391ef1f66d1e48a5dd40bfc21645aa489",
+   "size": 3969820
+  },
+  {
+   "kind": "music",
+   "path": "assets/music/close-up.mp3",
+   "url": "https://assets.mixkit.co/music/1167/1167.mp3",
+   "title": "Close Up",
+   "mixkit_id": "1167",
+   "licence": "Mixkit Stock Music Free License",
+   "sha256": "a7f05a29d07a84d38072ccd2b35204bca812db86e75b2a837e71cc144d3e739b",
+   "size": 3045294
+  },
+  {
+   "kind": "music",
+   "path": "assets/music/coffee-or-tea.mp3",
+   "url": "https://assets.mixkit.co/music/1168/1168.mp3",
+   "title": "Coffee or Tea",
+   "mixkit_id": "1168",
+   "licence": "Mixkit Stock Music Free License",
+   "sha256": "af5eb4518d456b997e322a1f89bd65a9a88134f5149d503a30735ec79b3bcf96",
+   "size": 3996569
+  },
+  {
+   "kind": "music",
+   "path": "assets/music/its-love.mp3",
+   "url": "https://assets.mixkit.co/music/834/834.mp3",
+   "title": "It's Love",
+   "mixkit_id": "834",
+   "licence": "Mixkit Stock Music Free License",
+   "sha256": "c69dc74479239f63442a369891a57c7f9a05236a7090e4b694057c13f3843cf9",
+   "size": 3092180
+  },
+  {
+   "kind": "music",
+   "path": "assets/music/motivating-mornings.mp3",
+   "url": "https://assets.mixkit.co/music/33/33.mp3",
+   "title": "Motivating Mornings",
+   "mixkit_id": "33",
+   "licence": "Mixkit Stock Music Free License",
+   "sha256": "9b433f0fa9f16f1dbc0a5fb374945eeb858d9441087eeadb540636622f056e86",
+   "size": 3080358
+  },
+  {
+   "kind": "music",
+   "path": "assets/music/new-bass-01.mp3",
+   "url": "https://assets.mixkit.co/music/720/720.mp3",
+   "title": "New Bass 01",
+   "mixkit_id": "720",
+   "licence": "Mixkit Stock Music Free License",
+   "sha256": "6389a142c19ca427a32517a815f06eeaa2b6be0512edb5137c502bf840ac0f63",
+   "size": 3839999
+  },
+  {
+   "kind": "music",
+   "path": "assets/music/ramp-it-up.mp3",
+   "url": "https://assets.mixkit.co/music/69/69.mp3",
+   "title": "Ramp It Up",
+   "mixkit_id": "69",
+   "licence": "Mixkit Stock Music Free License",
+   "sha256": "9bc229673cc94e25df71d77ff9ced2a4cd6f73fc51f5d572c886c5621301957c",
+   "size": 3270283
+  },
+  {
+   "kind": "music",
+   "path": "assets/music/running-out-of-time.mp3",
+   "url": "https://assets.mixkit.co/music/77/77.mp3",
+   "title": "Running Out of Time",
+   "mixkit_id": "77",
+   "licence": "Mixkit Stock Music Free License",
+   "sha256": "c728f4cb858a22e6d12cf91be8e5348590c9beb91068312f914803bf3bd5a7c4",
+   "size": 3088889
+  },
+  {
+   "kind": "music",
+   "path": "assets/music/talent-in-the-air.mp3",
+   "url": "https://assets.mixkit.co/music/473/473.mp3",
+   "title": "Talent in the Air",
+   "mixkit_id": "473",
+   "licence": "Mixkit Stock Music Free License",
+   "sha256": "29a93bdd8ff4ebfe1eff786eb788c0bcc8c82db2338690c5bceebb7aff8eb1e5",
+   "size": 3653843
+  },
+  {
+   "kind": "music",
+   "path": "assets/music/uplifting-bass.mp3",
+   "url": "https://assets.mixkit.co/music/726/726.mp3",
+   "title": "Uplifting Bass",
+   "mixkit_id": "726",
+   "licence": "Mixkit Stock Music Free License",
+   "sha256": "6cdd3514fb6ce919f7b9e8984d9c11c3e2a7de9b39ec0e2658be0c64e69fd5e0",
+   "size": 3839999
+  },
+  {
+   "kind": "sfx",
+   "path": "assets/sfx/chime-confirmation-tone.wav",
+   "url": "https://assets.mixkit.co/active_storage/sfx/2867/2867.wav",
+   "title": "Confirmation tone",
+   "mixkit_id": "2867",
+   "licence": "Mixkit Sound Effects Free License",
+   "sha256": "6d2375af7c56fb0d55b3f22b8ce773f5b7f6a89a451e7149fc9a33626cae3bab",
+   "size": 230132
+  },
+  {
+   "kind": "sfx",
+   "path": "assets/sfx/chime-positive-notification.wav",
+   "url": "https://assets.mixkit.co/active_storage/sfx/951/951.wav",
+   "title": "Positive notification",
+   "mixkit_id": "951",
+   "licence": "Mixkit Sound Effects Free License",
+   "sha256": "651080b1592459ecdbf90c59a218ae6af005051349f22c238a33a25a4edb5544",
+   "size": 493892
+  },
+  {
+   "kind": "sfx",
+   "path": "assets/sfx/click-clear-mouse.wav",
+   "url": "https://assets.mixkit.co/active_storage/sfx/2997/2997.wav",
+   "title": "Clear mouse clicks",
+   "mixkit_id": "2997",
+   "licence": "Mixkit Sound Effects Free License",
+   "sha256": "b3fd0b913f549f13b2fae8c200cb947738f04cc39de7df070359e66d06ee9edb",
+   "size": 188476
+  },
+  {
+   "kind": "sfx",
+   "path": "assets/sfx/click-modern-box-check.wav",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1120/1120.wav",
+   "title": "Modern click box check",
+   "mixkit_id": "1120",
+   "licence": "Mixkit Sound Effects Free License",
+   "sha256": "1a7789372a284b2dc2f106da1375b4a3aa4ef3e794c5cbc1b404a1096a6aa467",
+   "size": 62786
+  },
+  {
+   "kind": "sfx",
+   "path": "assets/sfx/click-mouse-close.wav",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1113/1113.wav",
+   "title": "Mouse click close",
+   "mixkit_id": "1113",
+   "licence": "Mixkit Sound Effects Free License",
+   "sha256": "fe535fd085fe27f4397e2e6ab2e5798f66636f1d7244b559018aed85fa99348b",
+   "size": 242840
+  },
+  {
+   "kind": "sfx",
+   "path": "assets/sfx/impact-cinematic-whoosh-deep.mp3",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1143/1143.mp3",
+   "title": "Cinematic whoosh deep impact",
+   "mixkit_id": "1143",
+   "licence": "Mixkit Sound Effects Free License",
+   "sha256": "ac9ff0628580ef9bb969c9e8282e299016fc563352ae2d86bd82070f3fee8926",
+   "size": 167100
+  },
+  {
+   "kind": "sfx",
+   "path": "assets/sfx/impact-deep-heartbeat.wav",
+   "url": "https://assets.mixkit.co/active_storage/sfx/498/498.wav",
+   "title": "Deep heartbeat impact",
+   "mixkit_id": "498",
+   "licence": "Mixkit Sound Effects Free License",
+   "sha256": "6097c4b9350beb3f6af7cc078bc81c0dd28ba381315eca066063a1cf85507db2",
+   "size": 612052
+  },
+  {
+   "kind": "sfx",
+   "path": "assets/sfx/impact-movie-logo-intro.wav",
+   "url": "https://assets.mixkit.co/active_storage/sfx/2900/2900.wav",
+   "title": "Movie logo intro impact",
+   "mixkit_id": "2900",
+   "licence": "Mixkit Sound Effects Free License",
+   "sha256": "97ccd5a712c1390caa2ba121ca449a10c21bcbc78f0c4ba0dcacdbfab1e9628e",
+   "size": 1582940
+  },
+  {
+   "kind": "sfx",
+   "path": "assets/sfx/pop-explainer-light-whoosh.wav",
+   "url": "https://assets.mixkit.co/active_storage/sfx/3005/3005.wav",
+   "title": "Explainer video pops whoosh light pop",
+   "mixkit_id": "3005",
+   "licence": "Mixkit Sound Effects Free License",
+   "sha256": "2ae8c9395cb02fec01d1c24ba85e2251adde5a57b34ca890247d2ecd5bc12a83",
+   "size": 173318
+  },
+  {
+   "kind": "sfx",
+   "path": "assets/sfx/pop-message-alert.mp3",
+   "url": "https://assets.mixkit.co/active_storage/sfx/2354/2354.mp3",
+   "title": "Message pop alert",
+   "mixkit_id": "2354",
+   "licence": "Mixkit Sound Effects Free License",
+   "sha256": "a5bff45cc4ce9af02afc9a0eb3c9b70fa1b5c31b8f686d5483fb43ffb9440f91",
+   "size": 46937
+  },
+  {
+   "kind": "sfx",
+   "path": "assets/sfx/riser-cinematic-trailer-2s.wav",
+   "url": "https://assets.mixkit.co/active_storage/sfx/790/790.wav",
+   "title": "Cinematic trailer riser",
+   "mixkit_id": "790",
+   "licence": "Mixkit Sound Effects Free License",
+   "sha256": "66e155c95ef65f6fa34d3d4b238a505d5f4872c4599333178b1b6015af93e384",
+   "size": 454958
+  },
+  {
+   "kind": "sfx",
+   "path": "assets/sfx/toggle-quick-switch-click.wav",
+   "url": "https://assets.mixkit.co/active_storage/sfx/2582/2582.wav",
+   "title": "Quick switch click",
+   "mixkit_id": "2582",
+   "licence": "Mixkit Sound Effects Free License",
+   "sha256": "35eddfbbb0d53ea5f430443dba0125a6b1c8ad1b822a920b24c7ae9b3ead3cee",
+   "size": 182880
+  },
+  {
+   "kind": "sfx",
+   "path": "assets/sfx/transition-technology-slide.wav",
+   "url": "https://assets.mixkit.co/active_storage/sfx/3120/3120.wav",
+   "title": "Technology transition slide",
+   "mixkit_id": "3120",
+   "licence": "Mixkit Sound Effects Free License",
+   "sha256": "36abf2ab17ef9a9000ecbad52d489c3c3217f185aa4b0c4b26057723cfbbadae",
+   "size": 293516
+  },
+  {
+   "kind": "sfx",
+   "path": "assets/sfx/typing-short-electronic.wav",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1376/1376.wav",
+   "title": "Typing on an electronic device",
+   "mixkit_id": "1376",
+   "licence": "Mixkit Sound Effects Free License",
+   "sha256": "8f8392ffa75391cec5f46dd48d33f9de60cbe8921b1dbe3960c203922a9425a1",
+   "size": 684292
+  },
+  {
+   "kind": "sfx",
+   "path": "assets/sfx/typing-soft-digital-keyboard-long.wav",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1396/1396.wav",
+   "title": "Soft typing on a digital keyboard",
+   "mixkit_id": "1396",
+   "licence": "Mixkit Sound Effects Free License",
+   "sha256": "4cee888a77521cccc275077e1ab1d813a14ffad487b448fbc754d6f3b365e7da",
+   "size": 4623956
+  },
+  {
+   "kind": "sfx",
+   "path": "assets/sfx/whoosh-fast-small-sweep.wav",
+   "url": "https://assets.mixkit.co/active_storage/sfx/166/166.wav",
+   "title": "Fast small sweep transition",
+   "mixkit_id": "166",
+   "licence": "Mixkit Sound Effects Free License",
+   "sha256": "ca5a0206a7e6b12893a5727cb98a9d43ab02893153465eb21d43fb7b9e6616c3",
+   "size": 138746
+  },
+  {
+   "kind": "sfx",
+   "path": "assets/sfx/whoosh-quick-swoosh-accent.wav",
+   "url": "https://assets.mixkit.co/active_storage/sfx/1464/1464.wav",
+   "title": "Quick swoosh accent",
+   "mixkit_id": "1464",
+   "licence": "Mixkit Sound Effects Free License",
+   "sha256": "c281bc7a87f7a93a9270b565f7dda156a0e2f27ac055cabfc2f8a0b78a1435d5",
+   "size": 194084
+  }
+ ]
+}

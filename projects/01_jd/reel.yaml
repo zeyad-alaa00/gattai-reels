@@ -1,0 +1,75 @@
+# 01 JD Generator: final settings of the delivered v2 cut (46.6 s).
+# Every number here is the one used for the delivered reel. See notes.md for the why.
+title: Gattai JD Generator 9x16
+fps: 30
+size: [1080, 1920]
+
+footage:
+  main: IMG_0677.MOV          # JD/2026_10_18_18_17_IMG_0677.MOV, one continuous take
+
+look:
+  tonemap: C                   # HLG -> Rec.709 setting C (reel.media.TONEMAP_C)
+  grade: "eq=contrast=1.06:saturation=0.9:gamma=0.98,colorbalance=bs=0.03:bm=0.01:rh=-0.01,unsharp=5:5:0.6:5:5:0"
+
+crops:                         # on the auto-rotated 1080x1920 camera frame
+  A: "crop=731:1300:143:387"   # mid-shot (waist up)
+  B: "crop=619:1100:198:490"   # tight punch-in
+
+presenter:
+  audio_fade_in: 0.012
+  audio_fade_out: 0.015
+  voice_chain: "highpass=f=80,afftdn=nr=10:nf=-45,equalizer=f=6500:t=q:w=2:g=-2,equalizer=f=180:t=q:w=1:g=-1.5,equalizer=f=3000:t=q:w=1.5:g=1.5,acompressor=threshold=-20dB:ratio=3:attack=8:release=120:makeup=3"
+
+segments:                      # source in/out (s) on the camera file; snapped to frames
+  - {id: s01, in: 0.55, out: 5.66, crop: B, text: "Writing job descriptions is tedious, inconsistent, and often legally risky."}
+  - {id: s02, in: 6.10, out: 8.78, crop: A, text: "Gattai's JD Generator solves this instantly."}
+  - {id: s03, in: 11.27, out: 16.66, crop: A, text: "The JD Generator is a core piece of our product-led growth strategy. It offers four distinct options."}   # v2: false start "The JD—" (9.95-10.9) cut
+  - {id: s04, in: 22.92, out: 25.60, crop: B, text: "The first one is AI creates JD directly."}   # 4th attempt
+  - {id: s05, in: 26.12, out: 32.92, crop: A, text: "Then AI works with line managers, or AI-driven JD review, and user and LM JD review."}
+  - {id: s06, in: 41.20, out: 49.08, crop: A, text: "Powered by the O*NET academic database, it ensures that every job description is competency-based, accurate and aligned with global standards."}   # 2nd take
+  - {id: s07, in: 49.70, out: 52.97, crop: B, text: "With built-in version control, you never lose track of the changes."}
+  - {id: s08, in: 56.41, out: 58.22, crop: A, text: "This isn't just about saving time."}   # v2: "This is… isn't…" (55.2-56.2) cut
+  - {id: s09, in: 58.24, out: 61.80, crop: B, text: "It's about creating the flawless foundation for recruitment and performance management."}
+  - {id: s10, in: 62.60, out: 66.58, crop: A, text: "Standardize your roles with AI. Try the Gattai JD Generator."}
+
+transcribe:
+  model: large-v3-turbo
+  compute_type: int8
+  language: en
+  beam_size: 5
+  prompt: "Gattai, O*NET, OMA, JD Generator, Avatar Recruiter, line managers, Balanced Scorecard, Organisational Maturity Assessment."
+
+bursts:
+  pad: 1.5                     # seconds re-transcribed on each side of every cut
+  prompt: "Gattai. JD Generator. O*NET academic database."
+
+music:
+  file: ramp-it-up.mp3         # "Ramp It Up" - Ahjay Stelino (Mixkit), 120 BPM
+  mode: sections               # [timeline start, source start]; splice on the beat grid
+  beats: beats/ramp-it-up.json # grid from `python -m reel beats 01_jd` (splices sit on downbeats)
+  sections:
+    - [0.0, 16.135]            # source downbeat (groove) at 0:00
+    - [37.5, 90.135]           # into the track's own ending: final hit (src 96.135) lands on the logo at 43.5
+  xfade: 0.036                 # equal-power crossfade centred on each splice
+  fade_in: 0.010
+  fade_out: 0.6
+  base_db: -14.5               # v2: 3 dB lower than v1
+  eq: null
+  endcard_lift_db: 0.0
+
+mix:
+  total: auto                  # = hf/index.html root data-duration (46.6)
+  voice_end: auto              # = edl total (43.1667)
+  logo_hit: 43.5
+  voice_ref_lufs: null         # leave the voice stem at its own level
+  duck: {threshold: 0.010, ratio: 8, attack: 20, release: 300, knee: 3, makeup: 1, detection: rms, link: average, level_sc: 1.0}
+  sfx_fade: 0.015
+  sfx_filters:
+    impact-movie-logo-intro.wav: "bass=g=4:f=100:t=s:w=0.7"
+  logo_file: impact-deep-heartbeat.wav
+  master: {i: -14.0, tp: -1.5, lra: 11.0, bus_comp: "acompressor=threshold=-14dB:ratio=2:attack=10:release=150:knee=6:makeup=1", limit_db: -2.3, iterations: 4}
+  checks: {voice_over_music_lu: 12, duck_db: 12}
+
+finalize:
+  video: render/video.mp4
+  end_frames: [1.8]            # extra safe-zone frames, seconds before the end

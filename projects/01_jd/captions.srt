@@ -1,0 +1,144 @@
+1
+00:00:00,000 --> 00:00:01,400
+Writing job descriptions is
+
+2
+00:00:05,130 --> 00:00:06,280
+Gattai's JD Generator
+
+3
+00:00:06,280 --> 00:00:07,800
+solves this instantly.
+
+4
+00:00:07,800 --> 00:00:08,620
+The JD Generator
+
+5
+00:00:08,620 --> 00:00:09,480
+is a core piece
+
+6
+00:00:09,480 --> 00:00:10,240
+of our product-led
+
+7
+00:00:10,240 --> 00:00:11,200
+growth strategy.
+
+8
+00:00:11,200 --> 00:00:12,250
+It offers four
+
+9
+00:00:12,250 --> 00:00:13,220
+distinct options.
+
+10
+00:00:13,220 --> 00:00:13,920
+The first one is
+
+11
+00:00:13,920 --> 00:00:15,670
+AI creates JD directly.
+
+12
+00:00:15,920 --> 00:00:17,060
+Then AI works
+
+13
+00:00:17,060 --> 00:00:17,740
+with line managers,
+
+14
+00:00:17,740 --> 00:00:19,920
+or AI-driven JD review,
+
+15
+00:00:19,920 --> 00:00:21,620
+and user & LM
+
+16
+00:00:21,620 --> 00:00:22,670
+JD review.
+
+17
+00:00:22,670 --> 00:00:23,700
+Powered by the O*NET
+
+18
+00:00:23,700 --> 00:00:24,740
+academic database,
+
+19
+00:00:24,740 --> 00:00:25,700
+it ensures that every
+
+20
+00:00:25,700 --> 00:00:26,580
+job description is
+
+21
+00:00:26,580 --> 00:00:28,680
+competency-based, accurate,
+
+22
+00:00:28,680 --> 00:00:29,340
+and aligned
+
+23
+00:00:29,340 --> 00:00:30,540
+with global standards.
+
+24
+00:00:30,560 --> 00:00:31,880
+With built-in version control,
+
+25
+00:00:31,880 --> 00:00:33,020
+you never lose track
+
+26
+00:00:33,020 --> 00:00:33,800
+of the changes.
+
+27
+00:00:33,800 --> 00:00:34,480
+This isn't just
+
+28
+00:00:34,480 --> 00:00:35,630
+about saving time.
+
+29
+00:00:35,630 --> 00:00:36,560
+It's about creating
+
+30
+00:00:36,560 --> 00:00:37,600
+the flawless foundation
+
+31
+00:00:37,600 --> 00:00:38,360
+for recruitment
+
+32
+00:00:38,360 --> 00:00:39,200
+and performance management.
+
+33
+00:00:39,200 --> 00:00:40,160
+Standardize your roles
+
+34
+00:00:40,160 --> 00:00:40,740
+with AI.
+
+35
+00:00:40,740 --> 00:00:42,100
+Try the Gattai
+
+36
+00:00:42,100 --> 00:00:43,100
+JD Generator.
+

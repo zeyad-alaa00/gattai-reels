@@ -1,0 +1,22 @@
+# Python 3.12 (the version the pipeline was built and tested with; setup/ installs it).
+# Install with:  python -m pip install --prefer-binary -r requirements.txt
+# Checked on PyPI (Dec 2026): every line has a cp312 wheel for macOS arm64, macOS x86_64 and Windows x64.
+# Oldest macOS with wheels for everything: 14 Sonoma (onnxruntime and av, pulled in by faster-whisper,
+# ship arm64 wheels for macOS 14+ only; --prefer-binary falls back to older wheels on macOS 13).
+faster-whisper==1.2.1
+ctranslate2==4.9.4
+numpy>=2.0,<3
+pillow>=11
+# 0.18.x has no macOS Intel wheel (it would compile from source); 0.17.0 does and has the same API we use.
+opentimelineio==0.18.1; sys_platform != "darwin" or platform_machine == "arm64"
+opentimelineio==0.17.0; sys_platform == "darwin" and platform_machine != "arm64"
+# onnxruntime (faster-whisper's VAD) stopped shipping Intel-Mac wheels after 1.23; saying so up front
+# saves pip minutes of backtracking on an Intel Mac.
+onnxruntime<1.24; sys_platform == "darwin" and platform_machine != "arm64"
+PyYAML>=6.0.2
+playwright==1.66.1
+# scenedetect depends on `opencv-python`; installing `opencv-python-headless` as well gives two
+# packages fighting over the same cv2 module. Pin the one scenedetect wants, to a release with
+# wheels only (no source build): macOS 13+ arm64, macOS 14+ Intel, Windows.
+opencv-python==4.13.0.92
+scenedetect>=0.6.6
