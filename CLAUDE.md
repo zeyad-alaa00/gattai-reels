@@ -1,5 +1,7 @@
 # Gattai Reels: instructions for Claude Code
 
+New teammate setting up? Follow `START_HERE.md` first.
+
 This repo makes Gattai's short marketing reels (Instagram, TikTok and LinkedIn, 9:16, 1080×1920). Each reel has iPhone footage of a presenter, real Gattai UI shown as animated floating cards, captions, music and a logo end card. Three reels have been made with it already: `projects/01_jd`, `projects/02_oma` and `projects/04_future_of_hr`. Treat them as the standard to match.
 
 ## Read first, every session

@@ -132,8 +132,7 @@ cat <<'EOF'
 Setup done. Next, in this Terminal:
   source .venv/bin/activate                 # after this, `python -m reel ...` works (once per Terminal window)
   python -m reel fetch-audio                # Mixkit music + SFX
-  gh auth login                             # once, if you have not logged in to GitHub yet
-  python -m reel fetch-screens              # captured Gattai UI screens (GitHub release)
+  python -m reel fetch-screens              # captured Gattai UI screens (~150 MB, no account needed)
   copy your iPhone .MOV files into ./footage
 Then run `claude` in this folder and ask it to make a reel.
 The first transcription downloads the Whisper model (about 1.6 GB) once.

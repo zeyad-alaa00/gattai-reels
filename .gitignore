@@ -53,3 +53,4 @@ references/
 auth*.json
 cookies*.json
 .claude/settings.local.json
+CLAUDE.local.md

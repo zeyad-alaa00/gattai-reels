@@ -11,20 +11,20 @@ It's the same pipeline that made the JD Generator, OMA and Future of HR reels. Y
 
 ## Quick start (macOS)
 
-You need: macOS 14 Sonoma or newer (Apple Silicon or Intel), about 25 GB free disk, a GitHub account that
-has accepted the invitation to this repo, and [Homebrew](https://brew.sh). Run everything in **Terminal**.
+You need: macOS 14 Sonoma or newer (Apple Silicon or Intel), about 25 GB free disk and [Homebrew](https://brew.sh).
+No GitHub account is needed: the repo is public. Run everything in **Terminal**.
+
+**Easiest way:** open Claude Code and say: *"Clone https://github.com/zeyad-alaa00/gattai-reels.git to ~/gattai-reels, then read START_HERE.md there and follow it to set me up."* The agent does all of the steps below for you.
 
 ```bash
-# 0. Once per Mac: Homebrew (skip if `brew --version` works), GitHub CLI and Claude Code
+# 0. Once per Mac: Homebrew (skip if `brew --version` works) and Claude Code
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
 #    (then run the two `eval ...` lines Homebrew prints, or open a new Terminal window)
-brew install gh
 curl -fsSL https://claude.ai/install.sh | bash      # Claude Code (see docs.claude.com if this changed)
 
-# 1. Get the repo (choose GitHub.com, HTTPS, "Login with a web browser")
-gh auth login
-gh repo clone zeyad-alaa00/gattai-reels
-cd gattai-reels
+# 1. Get the repo
+git clone https://github.com/zeyad-alaa00/gattai-reels.git ~/gattai-reels
+cd ~/gattai-reels
 
 # 2. Install everything (Python 3.12, ffmpeg with zimg/libass, Node 22+, Playwright, HyperFrames + its Chrome)
 bash setup/setup-mac.sh
@@ -39,7 +39,7 @@ python -m reel fetch-screens
 claude
 ```
 
-Every new Terminal window: `cd gattai-reels && source .venv/bin/activate` (or call `.venv/bin/python` directly).
+Every new Terminal window: `cd ~/gattai-reels && source .venv/bin/activate` (or call `.venv/bin/python` directly).
 If `setup-mac.sh` stops, read the last lines, fix that one thing (or paste them to Claude Code) and run it again;
 it skips what is already done.
 
@@ -74,7 +74,7 @@ These are not in git (too big, private or licensed). You get them like this:
 | `assets/music`, `assets/sfx` | `reel fetch-audio` (downloads from Mixkit) |
 | `work/` | Created by the build |
 
-The three finished reels are attached to the GitHub release `v1.0` for reference.
+The three finished reels are attached to the [GitHub release v1.0](https://github.com/zeyad-alaa00/gattai-reels/releases/tag/v1.0) for reference.
 
 ## Rules that matter
 - Real Gattai UI only, from the isolated demo with fictional data or the public website. Never production, never customer data. No personal data on screen.

@@ -28,6 +28,8 @@ from reel import paths  # noqa: E402
 
 MANIFEST = paths.REPO / "assets" / "manifest.json"
 SCREEN_SETS = ["jd_states", "oma_states", "future_states", "web_states"]
+PUBLIC_SCREENS_URL = os.environ.get(
+    "GATTAI_SCREENS_URL", "https://github.com/zeyad-alaa00/gattai-reels/releases/latest/download/screens.zip")
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/131.0 Safari/537.36")
 
@@ -219,16 +221,20 @@ def fetch_screens(force: bool = False) -> Path:
             print("downloading", alt, flush=True)
             _download(alt, zpath)
         else:
-            if not shutil.which("gh"):
-                raise SystemExit("GitHub CLI `gh` not found. Install it (brew install gh), run `gh auth login`, "
-                                 "or set GATTAI_SCREENS_ZIP to a local path / URL of screens.zip.")
-            print("downloading screens.zip from the latest GitHub release ...", flush=True)
-            r = subprocess.run(["gh", "release", "download", "--pattern", "screens.zip", "--dir", str(work), "--clobber"],
-                               cwd=paths.REPO, capture_output=True, text=True)
-            if r.returncode != 0:
-                raise SystemExit("gh release download failed:\n" + (r.stderr or r.stdout).strip() +
-                                 "\nCheck `gh auth status` and that you were invited to the repo, "
-                                 "or set GATTAI_SCREENS_ZIP.")
+            # The repo is public: a plain HTTPS download works without a GitHub account.
+            print("downloading", PUBLIC_SCREENS_URL, "(about 150 MB) ...", flush=True)
+            try:
+                _download(PUBLIC_SCREENS_URL, zpath)
+            except Exception as e:  # private repo or no network: try the GitHub CLI
+                if not shutil.which("gh"):
+                    raise SystemExit(f"download failed ({e}). Check the internet connection, or set "
+                                     "GATTAI_SCREENS_ZIP to a local path / URL of screens.zip.")
+                print(f"direct download failed ({e}); trying `gh release download` ...", flush=True)
+                r = subprocess.run(["gh", "release", "download", "--pattern", "screens.zip", "--dir", str(work),
+                                    "--clobber"], cwd=paths.REPO, capture_output=True, text=True)
+                if r.returncode != 0:
+                    raise SystemExit("gh release download failed:\n" + (r.stderr or r.stdout).strip() +
+                                     "\nCheck `gh auth status`, or set GATTAI_SCREENS_ZIP.")
         n = _safe_extract(zpath, dest)
         print(f"unzipped {n} files into {dest}", flush=True)
     finally:
