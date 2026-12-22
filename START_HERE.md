@@ -59,7 +59,7 @@ python -m reel all 01_jd
 2. Ask them a few short questions:
    - what they want to be called;
    - which reels they plan first (03 Avatar Recruiter and 05 How Gattai Changes Lives are not made yet; see `docs/PLAN_5_REELS.md`);
-   - whether he prefers Arabic or English replies.
+   - whether they prefer Arabic or English replies.
 3. Save their answers in `CLAUDE.local.md` at the repo root. It is gitignored and personal to their machine. Also save them in your own memory if you have one.
 4. **Keep the shared vision.** Everyone on the team works on the same project, so the house settings (format, colours, captions, music rules, safe zone, end card) and the safety rules in `CLAUDE.md` stay as they are. If they want to change a house setting, note it as a proposal for Zeyad rather than changing it.
 
